@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 960" role="img" aria-labelledby="title">
+<title id="title">ChikChik Delivery 서버 네트워크 구조도</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#315b8f"/></marker></defs>
+<rect width="1000" height="960" rx="16" fill="#f6f8fb"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#19283e">
+  <path d="M276 76 V382 H385 V430" fill="none" stroke="#315b8f" stroke-width="2"/>
+  <text x="288" y="377" font-size="14"><tspan x="288" dy="0">직결 랜선 · 현재 관리 경로</tspan></text>
+  <path d="M131 177 V280" fill="none" stroke="#315b8f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="144" y="232" font-size="14"><tspan x="144" dy="0">Tailscale · 설정 예정</tspan></text>
+  <path d="M693 177 V280" fill="none" stroke="#315b8f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="703" y="220" font-size="14"><tspan x="703" dy="0">공인 IP 또는 도메인</tspan><tspan x="703" dy="19">HTTPS 8443</tspan></text>
+  <path d="M131 332 V458 H285" fill="none" stroke="#315b8f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="22" y="420" font-size="14"><tspan x="22" dy="0">Proxmox 웹 관리</tspan><tspan x="22" dy="19">사설 관리 경로</tspan></text>
+  <path d="M604 332 V399 H471 V430" fill="none" stroke="#315b8f" stroke-width="2"/>
+  <text x="611" y="363" font-size="14"><tspan x="611" dy="0">Wi-Fi</tspan></text>
+  <path d="M738 332 V458 H555" fill="none" stroke="#315b8f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="573" y="436" font-size="14"><tspan x="573" dy="0">공유기 포트 전달 · TCP 8443</tspan></text>
+  <path d="M325 482 V526 H198 V560" fill="none" stroke="#315b8f" stroke-width="2"/>
+  <path d="M198 612 V711 H285" fill="none" stroke="#315b8f" stroke-width="2"/>
+  <path d="M470 482 V685" fill="none" stroke="#315b8f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="483" y="592" font-size="14"><tspan x="483" dy="0">DNAT · TCP 8443</tspan></text>
+  <path d="M420 737 V785" fill="none" stroke="#315b8f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <path d="M420 837 V885" fill="none" stroke="#315b8f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <rect x="150" y="24" width="252" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="276" y="56" text-anchor="middle" font-size="17"><tspan x="276" dy="0">내 Windows PC</tspan></text>
+  <rect x="12" y="125" width="238" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="131" y="146" text-anchor="middle" font-size="17"><tspan x="131" dy="0">외부 관리자</tspan><tspan x="131" dy="20">내 맥북 또는 PC</tspan></text>
+  <rect x="565" y="125" width="255" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="692.5" y="157" text-anchor="middle" font-size="17"><tspan x="692.5" dy="0">외부 게임 클라이언트</tspan></text>
+  <rect x="12" y="280" width="238" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="131" y="312" text-anchor="middle" font-size="17"><tspan x="131" dy="0">Tailscale 사설 네트워크</tspan></text>
+  <rect x="565" y="280" width="255" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="692.5" y="301" text-anchor="middle" font-size="17"><tspan x="692.5" dy="0">LG U+ 공유기</tspan><tspan x="692.5" dy="20">공유기 LAN</tspan></text>
+  <rect x="285" y="430" width="270" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="420" y="462" text-anchor="middle" font-size="17"><tspan x="420" dy="0">Proxmox 본체 · 호스트</tspan></text>
+  <rect x="35" y="560" width="325" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="197.5" y="581" text-anchor="middle" font-size="17"><tspan x="197.5" dy="0">VM 내부 브리지 · vmbr1</tspan><tspan x="197.5" dy="20">VM 사설망</tspan></text>
+  <rect x="285" y="685" width="270" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="420" y="717" text-anchor="middle" font-size="17"><tspan x="420" dy="0">Ubuntu VM</tspan></text>
+  <rect x="285" y="785" width="270" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="420" y="806" text-anchor="middle" font-size="17"><tspan x="420" dy="0">Docker · Account Server</tspan><tspan x="420" dy="20">HTTPS 8443</tspan></text>
+  <rect x="285" y="885" width="270" height="52" rx="9" fill="#fff" stroke="#95abc5"/>
+  <text x="420" y="906" text-anchor="middle" font-size="17"><tspan x="420" dy="0">Docker · PostgreSQL</tspan><tspan x="420" dy="20">내부 전용</tspan></text>
+</g>
+</svg>
