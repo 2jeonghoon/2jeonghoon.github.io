@@ -26,6 +26,7 @@ const STATIC_FILES = [
   "blog.js",
   "blog.config.js",
   "ads.txt",
+  "google30c27273e8c9bf8d.html",
   "robots.txt"
 ];
 const STATIC_DIRECTORIES = ["admin", "assets", "public"];
