@@ -41,11 +41,19 @@ aiGenerated: true
 | OS용 SSD | 삼성전자 PM991 M.2 NVMe 128GB |
 | 데이터용 HDD | 500GB × 2장 (신규 구매 1장, 재사용 1장) |
 
+![X79 보드와 CPU, 메모리, 운영체제용 SSD 및 데이터용 HDD 구성](/assets/home-server-hardware.svg)
+
 ## Proxmox 설치와 외부 접속
 
-서버 운영체제로는 Proxmox VE를 선택했다. 물리 서버는 한 대지만 그 안에 가상 머신을 만들어 용도에 따라 환경을 나눠 쓸 수 있다.
+서버 운영체제로는 [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/get-started)를 선택했다. 물리 서버는 한 대지만 그 안에 가상 머신을 만들어 용도에 따라 환경을 나눠 쓸 수 있다.
+
+[![Proxmox VE에서 노드와 가상 머신, 자원 사용량을 한눈에 확인하는 데이터센터 요약 화면](https://raw.githubusercontent.com/proxmox/pve-docs/master/images/screenshot/gui-datacenter-summary.png)](https://github.com/proxmox/pve-docs/blob/master/images/screenshot/gui-datacenter-summary.png)
+
+*Proxmox VE 관리 화면 예시 · [Proxmox Server Solutions GmbH 공식 문서](https://github.com/proxmox/pve-docs/blob/master/pve-gui.adoc) · [GNU FDL 1.3 이상](https://github.com/proxmox/pve-docs/blob/master/LICENSE)*
 
 이제 집 밖에서도 서버에 접속할 방법을 정해야 했다. 집에 고정 IP를 쓸 수 있는 1Gbps 회선이 있긴 했지만, 이미 메인 PC에서 그 IP를 사용하고 있었다. 메인 PC의 네트워크 설정은 그대로 두고 홈 서버를 집 공유기 아래에 연결하기로 했다.
+
+![서비스는 공유기의 포트 포워딩으로, Proxmox 관리는 Tailscale을 통해 접속한다.](/assets/home-server-access.svg)
 
 ### 외부에서 서비스에 접속할 때
 
@@ -53,8 +61,14 @@ aiGenerated: true
 
 ### 내가 서버를 관리할 때
 
-집 밖에서 가상 머신을 켜거나 서버 상태를 확인하려면 Proxmox 관리 화면에도 접속할 수 있어야 했다. 이를 위해 Proxmox 호스트에 Tailscale을 설치했다. 밖에서 사용하는 노트북도 같은 Tailscale 네트워크에 연결하면 Proxmox의 Tailscale 주소로 관리 화면에 접속할 수 있다.
+Proxmox는 집 공유기 안쪽에 있고, 공유기는 NAT를 사용한다. 집에서는 노트북으로 Proxmox의 사설 IP에 바로 접속할 수 있지만, 집 밖에서는 같은 주소를 브라우저에 입력해도 우리 집 서버에 연결되지 않는다.
 
-이렇게 구성하고 나니 외부에 서비스를 하나 더 열 때는 공유기에서 해당 서비스의 포트 포워딩을 설정하고, 내가 서버를 관리할 때는 노트북에서 Tailscale에 연결하면 된다. Proxmox 관리 화면을 위해 공유기에 포트를 따로 열 필요도 없었다.
+앞에서 서비스를 공개한 방식을 그대로 쓴다면 공유기에 관리용 포트 포워딩을 추가해야 한다. 그러면 집 밖에서 **공유기의 공인 IP와 지정한 포트**로 접속했을 때 공유기가 요청을 내부의 Proxmox 관리 화면으로 전달한다.
+
+그런데 관리 화면은 나만 쓰면 된다. 외부에 관리 포트를 열지 않고도 내 노트북에서 Proxmox에 바로 접속하고 싶었다. 그래서 [Tailscale](https://tailscale.com/docs/how-to/quickstart)을 사용했다.
+
+Tailscale은 서로 다른 네트워크에 있는 기기들을 하나의 가상 사설망으로 연결해 주는 서비스다. 나는 가상 머신이 아닌 [Proxmox 호스트에 Tailscale을 설치](https://tailscale.com/docs/integrations/proxmox)하고 노트북도 같은 Tailscale 네트워크에 연결했다.
+
+이제는 집 밖에서도 노트북에서 **Proxmox에 할당된 Tailscale IP**로 바로 관리 화면을 열 수 있다. 공유기의 공인 IP를 확인하거나 Proxmox 관리용 포트 포워딩을 따로 설정할 필요가 없다.
 
 처음 부품을 고를 때부터 신경 썼던 것 중 하나가 유지비였다. 저전력 CPU를 고르긴 했지만, 실제 전기 요금은 하드 디스크 두 장을 포함한 서버 전체가 평소에 전기를 얼마나 쓰느냐에 달려 있다. 나중에 기회가 되면 가상 머신을 켜 놓고 별다른 작업을 하지 않을 때와 실제로 서비스를 돌릴 때의 소비 전력을 직접 비교해 보고 싶다.

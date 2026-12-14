@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img">
+<title>외부 서비스 이용과 원격 관리 경로</title>
+<style>text{font:500 20px 'Malgun Gothic',sans-serif;fill:#edf4ff;text-anchor:middle}.label{font-size:17px;fill:#b2c5db}.head{font:bold 23px 'Malgun Gothic',sans-serif}.mint{fill:#68e2bf}.blue{fill:#84bcff}</style>
+<rect width="840" height="340" fill="#101c30" rx="16"/>
+<text x="420" y="38" class="blue head">서비스 이용 · 포트 포워딩</text>
+<rect x="24" y="56" width="204" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="126" y="96">외부 사용자</text><text class="label" x="126" y="126">서비스 접속</text><path d="M241 103h64m-10 -9 10 9-10 9" stroke="#84bcff" stroke-width="3" fill="none"/><rect x="318" y="56" width="204" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="420" y="96">홈 공유기</text><text class="label" x="420" y="126">NAT · 포트 전달</text><path d="M535 103h64m-10 -9 10 9-10 9" stroke="#84bcff" stroke-width="3" fill="none"/><rect x="612" y="56" width="204" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="714" y="96">홈 서버</text><text class="label" x="714" y="126">실행 중인 서비스</text>
+<path d="M24 170H816" stroke="#39506c"/>
+<text x="420" y="206" class="mint head">원격 관리 · Tailscale</text>
+<rect x="24" y="224" width="204" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="126" y="264">내 노트북</text><text class="label" x="126" y="294">집 밖에서 접속</text><path d="M241 271h64m-10 -9 10 9-10 9" stroke="#68e2bf" stroke-width="3" fill="none"/><rect x="318" y="224" width="204" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="420" y="264">Tailscale</text><text class="label" x="420" y="294">사설 네트워크</text><path d="M535 271h64m-10 -9 10 9-10 9" stroke="#68e2bf" stroke-width="3" fill="none"/><rect x="612" y="224" width="204" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="714" y="264">Proxmox VE</text><text class="label" x="714" y="294">웹 관리 화면</text>
+</svg>

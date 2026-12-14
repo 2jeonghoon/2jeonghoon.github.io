@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img">
+<title>홈 서버 부품 구성</title>
+<style>text{font:500 20px 'Malgun Gothic',sans-serif;fill:#edf4ff;text-anchor:middle}.label{font-size:17px;fill:#b2c5db}.head{font:bold 23px 'Malgun Gothic',sans-serif}.mint{fill:#68e2bf}.blue{fill:#84bcff}</style>
+<rect width="840" height="340" fill="#101c30" rx="16"/>
+<text x="420" y="44" class="head">MACHINIST X79 · LGA 2011</text>
+<rect x="28" y="72" width="380" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="218" y="112">Xeon E5-2650L v2</text><text class="label" x="218" y="142">CPU · 1.7 GHz</text><rect x="432" y="72" width="380" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="622" y="112">DDR3 32 GB</text><text class="label" x="622" y="142">16 GB + 16 GB</text>
+<text x="158" y="209" class="mint">운영체제</text><text x="555" y="209" class="blue">데이터 저장</text>
+<rect x="28" y="225" width="260" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="158" y="265">Samsung PM991</text><text class="label" x="158" y="295">NVMe SSD · 128 GB</text><rect x="306" y="225" width="244" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="428" y="265">HDD · 500 GB</text><text class="label" x="428" y="295">새로 구매</text><rect x="568" y="225" width="244" height="94" rx="12" fill="#1e314c" stroke="#405776"/>
+<text x="690" y="265">HDD · 500 GB</text><text class="label" x="690" y="295">기존 디스크 재사용</text>
+</svg>
