@@ -15,6 +15,8 @@ import {fileURLToPath, pathToFileURL} from "node:url";
 import {
   compilePosts,
   createFeedXml,
+  createPostBundle,
+  POST_CONTENT_DIR,
   createSitemapXml,
   serializePosts
 } from "../lib/posts.mjs";
@@ -113,6 +115,13 @@ async function verifyImages(posts, projectRoot) {
   }
 }
 
+async function writePostContent(root, files) {
+  await mkdir(path.join(root, POST_CONTENT_DIR), {recursive: true});
+  for (const [relative, content] of Object.entries(files)) {
+    await writeAtomic(path.join(root, ...relative.split("/")), content);
+  }
+}
+
 export async function buildSite({projectRoot, outDir, syncPreview = false}) {
   assertSafeOutDir(projectRoot, outDir);
   const posts = compilePosts(await loadSourceRecords(projectRoot));
@@ -134,19 +143,23 @@ export async function buildSite({projectRoot, outDir, syncPreview = false}) {
     }
   }
 
+  const bundle = createPostBundle(posts);
   const generated = {
-    "posts.js": serializePosts(posts),
+    "posts.js": serializePosts(bundle.index, {searchIndexUrl: bundle.searchIndexUrl}),
     "feed.xml": createFeedXml(posts, SITE_URL),
     "sitemap.xml": createSitemapXml(posts, SITE_URL)
   };
   for (const [relative, content] of Object.entries(generated)) {
     await writeAtomic(path.join(outDir, relative), content);
   }
+  await writePostContent(outDir, bundle.files);
 
   if (syncPreview) {
     for (const relative of PREVIEW_ARTIFACTS) {
       await writeAtomic(path.join(projectRoot, relative), generated[relative]);
     }
+    await rm(path.join(projectRoot, POST_CONTENT_DIR), {recursive: true, force: true});
+    await writePostContent(projectRoot, bundle.files);
   }
 
   return {posts, files: await listFiles(outDir)};

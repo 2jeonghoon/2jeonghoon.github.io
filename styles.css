@@ -113,6 +113,7 @@ a:hover .read-link span, .read-link:hover span { transform: translateX(5px); }
 .comments-heading .section-kicker { margin: 0; }
 .comments-heading h2 { margin: 0; font: 700 28px/1.2 "Manrope", "Noto Sans KR", sans-serif; }
 .comments-status { margin: 0; padding: 22px; color: var(--muted); background: var(--paper-2); border: 1px solid var(--line); font-size: 13px; text-align: center; }
+.article-body .article-status { padding: 22px; color: var(--muted); background: var(--paper-2); border: 1px solid var(--line); font-size: 14px; text-align: center; }
 .not-found { min-height: 55vh; text-align: center; }
 .not-found h1 { font-size: 90px; }
 .loading { min-height: 70vh; display: grid; place-items: center; color: var(--muted); font: 500 12px "DM Mono", monospace; }

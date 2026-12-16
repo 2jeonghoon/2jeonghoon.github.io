@@ -209,7 +209,7 @@
       const searchable = [
         post.title,
         post.description,
-        post.content,
+        typeof post.searchText === "string" ? post.searchText : post.content || "",
         post.category,
         post.subcategory,
         ...(post.tags || [])
@@ -316,6 +316,39 @@
     container.appendChild(script);
   }
 
+  // Post bodies are split out of posts.js at build time. Bodies and the
+  // full-text search index are fetched only when a reader actually needs them.
+  async function fetchJson(browser, url) {
+    if (typeof browser.fetch !== "function") throw new Error("fetch unavailable");
+    const response = await browser.fetch(url, {credentials: "same-origin"});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  async function loadPostContent(browser, post) {
+    if (typeof post.content === "string") return post.content;
+    if (typeof post.contentUrl !== "string" || !post.contentUrl) throw new Error("missing content");
+    const data = await fetchJson(browser, post.contentUrl);
+    if (!data || data.slug !== post.slug || typeof data.content !== "string") {
+      throw new Error("unexpected content");
+    }
+    post.content = data.content;
+    return post.content;
+  }
+
+  async function loadSearchIndex(browser, posts) {
+    const url = browser.BLOG_SEARCH_INDEX_URL;
+    if (typeof url !== "string" || !url) return false;
+    const entries = await fetchJson(browser, url);
+    if (!Array.isArray(entries)) throw new Error("unexpected search index");
+    const bySlug = new Map(posts.map(post => [post.slug, post]));
+    entries.forEach(entry => {
+      const post = entry && bySlug.get(entry.slug);
+      if (post && typeof entry.text === "string") post.searchText = entry.text;
+    });
+    return true;
+  }
+
   function bootstrap(browser, page) {
     const app = page.getElementById("app");
     if (!app) return;
@@ -371,6 +404,13 @@
       const pagination = app.querySelector(".pagination");
       const list = app.querySelector(".post-list");
       const sidebarShell = app.querySelector(".category-sidebar-shell");
+      let searchIndex = null;
+      function ensureSearchIndex() {
+        if (searchIndex) return;
+        searchIndex = loadSearchIndex(browser, posts)
+          .then(loaded => { if (loaded && query) renderList(); })
+          .catch(() => { searchIndex = null; });
+      }
       function renderList() {
         const filtered = filterPosts(posts, {category: activeCategory, subcategory: activeSubcategory, query});
         const totalPages = Math.ceil(filtered.length / pageSize);
@@ -413,9 +453,12 @@
           })
         );
       }
-      app.querySelector(".search").addEventListener("input", event => {
+      const search = app.querySelector(".search");
+      search.addEventListener("focus", ensureSearchIndex);
+      search.addEventListener("input", event => {
         currentPage = 1;
         query = event.target.value;
+        ensureSearchIndex();
         renderList();
       });
       if (typeof browser.addEventListener === "function") {
@@ -451,7 +494,17 @@
       }
       updateMeta(`${post.title} — JH.LOG`, post.description);
       const adsense = browser.BLOG_CONFIG && browser.BLOG_CONFIG.adsense;
-      app.innerHTML = `<article class="article"><a class="back-link" href="./#writing">← ALL NOTES</a><header class="article-header">${meta(post)}<h1>${escapeHtml(post.title)}</h1><p class="lead">${escapeHtml(post.description)}</p></header>${renderArticleAd(adsense)}${renderAiDisclosure(post)}${post.image ? `<img class="article-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" />` : ""}<div class="article-body">${post.content}</div><div class="article-tags">${post.tags.map(tag => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>${renderArticleNavigation(posts, post)}${renderCommentsShell()}</article>`;
+      app.innerHTML = `<article class="article"><a class="back-link" href="./#writing">← ALL NOTES</a><header class="article-header">${meta(post)}<h1>${escapeHtml(post.title)}</h1><p class="lead">${escapeHtml(post.description)}</p></header>${renderArticleAd(adsense)}${renderAiDisclosure(post)}${post.image ? `<img class="article-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" />` : ""}<div class="article-body">${typeof post.content === "string" ? post.content : '<p class="article-status">본문을 불러오는 중…</p>'}</div><div class="article-tags">${post.tags.map(tag => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>${renderArticleNavigation(posts, post)}${renderCommentsShell()}</article>`;
+      if (typeof post.content !== "string") {
+        const body = app.querySelector(".article-body");
+        body.setAttribute("aria-busy", "true");
+        loadPostContent(browser, post)
+          .then(content => { body.innerHTML = content; })
+          .catch(() => {
+            body.innerHTML = '<p class="article-status">본문을 불러오지 못했습니다. <a href="">새로고침</a>해 주세요.</p>';
+          })
+          .finally(() => body.removeAttribute("aria-busy"));
+      }
       mountAdSense(browser, page, adsense);
       mountGiscus(
         app.querySelector("[data-comments]"),
@@ -475,6 +528,8 @@
     escapeHtml,
     filterPosts,
     formatCategoryPath,
+    loadPostContent,
+    loadSearchIndex,
     mountGiscus,
     mountAdSense,
     renderArticleAd,

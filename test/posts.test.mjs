@@ -9,7 +9,9 @@ import {
   parsePost,
   renderMarkdown,
   selectFeatured,
-  serializePosts
+  serializePosts,
+  createPostBundle,
+  htmlToSearchText
 } from "../lib/posts.mjs";
 
 const projectRoot = "/project";
@@ -276,4 +278,27 @@ test("generates escaped RSS and sitemap article URLs", () => {
   assert.match(feed, /Fast &lt; safe/);
   assert.match(feed, /\?post=one-post/);
   assert.match(sitemap, /https:\/\/example\.com\/\?post=one-post/);
+});
+
+test("splits post bodies into hashed files and a plain-text search index", () => {
+  const posts = compilePosts([published("one.md", "2026-01-01")]);
+  const first = createPostBundle(posts);
+  const [entry] = first.index;
+  assert.equal("content" in entry, false);
+  assert.equal(entry.slug, "one");
+  assert.match(entry.contentUrl, /^post-content\/one\.[0-9a-f]{12}\.json$/);
+  assert.equal(JSON.parse(first.files[entry.contentUrl]).content, posts[0].content);
+  assert.match(first.searchIndexUrl, /^post-content\/search\.[0-9a-f]{12}\.json$/);
+  assert.match(serializePosts(first.index, first), /window\.BLOG_SEARCH_INDEX_URL = "post-content\/search\./);
+
+  const changed = createPostBundle([{...posts[0], content: "<p>Edited</p>"}]);
+  assert.notEqual(changed.index[0].contentUrl, entry.contentUrl);
+  assert.notEqual(changed.searchIndexUrl, first.searchIndexUrl);
+});
+
+test("search text drops markup and decodes entities", () => {
+  assert.equal(
+    htmlToSearchText('<h2>A &amp; B</h2>\n<p>x &lt; y&#39;s <code>io_uring</code></p>'),
+    "A & B x < y's io_uring"
+  );
 });
