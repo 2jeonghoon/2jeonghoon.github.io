@@ -473,3 +473,95 @@ test("removes the loading status after Giscus loads", () => {
   fixture.script.onload();
   assert.equal(fixture.status.removed, true);
 });
+
+function lazyBrowser(responses, search = "") {
+  const requested = [];
+  return {
+    requested,
+    browser: {
+      location: {search},
+      BLOG_SEARCH_INDEX_URL: "post-content/search.abc.json",
+      BLOG_POSTS: [
+        {slug: "alpha", title: "Alpha", date: "2026-10-26", category: "Notes", tags: [], description: "", contentUrl: "post-content/alpha.abc.json"},
+        {slug: "beta", title: "Beta", date: "2026-10-25", category: "Notes", tags: [], description: "", contentUrl: "post-content/beta.abc.json"}
+      ],
+      async fetch(url) {
+        requested.push(url);
+        const body = responses[url];
+        return body === undefined
+          ? {ok: false, status: 404, json: async () => null}
+          : {ok: true, json: async () => body};
+      }
+    }
+  };
+}
+
+function fakePage() {
+  const nodes = new Map();
+  const node = selector => {
+    if (!nodes.has(selector)) nodes.set(selector, {
+      innerHTML: "", handlers: {}, attributes: {},
+      addEventListener(type, handler) { this.handlers[type] = handler; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; },
+      replaceChildren() {}, appendChild() {}, ownerDocument: {createElement: () => ({dataset: {}})},
+      querySelector() { return null; },
+      querySelectorAll() { return []; }
+    });
+    return nodes.get(selector);
+  };
+  const app = {innerHTML: "", querySelector: node};
+  return {app, node, page: {getElementById: () => app, querySelector: () => null}};
+}
+
+const settle = () => new Promise(resolve => setImmediate(resolve));
+
+test("home page does not download post bodies or the search index until searching", async () => {
+  const {browser, requested} = lazyBrowser({
+    "post-content/search.abc.json": [{slug: "beta", text: "deep io_uring internals"}]
+  });
+  const {node, page} = fakePage();
+  require("../blog.js").bootstrap(browser, page);
+  await settle();
+  assert.deepEqual(requested, []);
+  assert.equal((node(".post-list").innerHTML.match(/class="post-card"/g) || []).length, 2);
+
+  node(".search").handlers.input({target: {value: "io_uring"}});
+  assert.match(node(".post-list").innerHTML, /조건에 맞는 기록이 없습니다/);
+  await settle();
+  assert.deepEqual(requested, ["post-content/search.abc.json"]);
+  assert.match(node(".post-list").innerHTML, /\?post=beta/);
+  assert.doesNotMatch(node(".post-list").innerHTML, /\?post=alpha/);
+  node(".search").handlers.focus();
+  assert.equal(requested.length, 1);
+});
+
+test("article page fetches only its own body", async () => {
+  const {browser, requested} = lazyBrowser({
+    "post-content/alpha.abc.json": {slug: "alpha", content: "<p>Alpha body</p>"}
+  }, "?post=alpha");
+  const {app, node, page} = fakePage();
+  require("../blog.js").bootstrap(browser, page);
+  assert.match(app.innerHTML, /본문을 불러오는 중/);
+  assert.equal(node(".article-body").attributes["aria-busy"], "true");
+  await settle();
+  assert.deepEqual(requested, ["post-content/alpha.abc.json"]);
+  assert.equal(node(".article-body").innerHTML, "<p>Alpha body</p>");
+  assert.equal(node(".article-body").attributes["aria-busy"], undefined);
+});
+
+test("article page explains a failed body download", async () => {
+  const {browser} = lazyBrowser({}, "?post=alpha");
+  const {node, page} = fakePage();
+  require("../blog.js").bootstrap(browser, page);
+  await settle();
+  assert.match(node(".article-body").innerHTML, /본문을 불러오지 못했습니다/);
+});
+
+test("rejects a body file that belongs to another post", async () => {
+  const {loadPostContent} = require("../blog.js");
+  const post = {slug: "alpha", contentUrl: "post-content/alpha.abc.json"};
+  const browser = {fetch: async () => ({ok: true, json: async () => ({slug: "beta", content: "<p>x</p>"})})};
+  await assert.rejects(loadPostContent(browser, post), /unexpected content/);
+  assert.equal(post.content, undefined);
+});

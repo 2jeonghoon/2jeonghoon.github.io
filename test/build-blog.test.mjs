@@ -4,6 +4,7 @@ import {
   lstat,
   mkdtemp,
   mkdir,
+  readdir,
   readFile,
   rm,
   symlink,
@@ -94,6 +95,28 @@ test("builds only published posts into every artifact", async () => {
   assert.doesNotMatch(await read("_site/sitemap.xml"), /unfinished/);
 });
 
+test("keeps post bodies out of the home page bundle and in per-post files", async () => {
+  await buildSite({projectRoot: fixtureRoot, outDir});
+  const script = await read("_site/posts.js");
+  const browser = {};
+  new Function("window", script)(browser);
+  const [post] = browser.BLOG_POSTS;
+  assert.equal(post.slug, "published");
+  assert.equal(post.content, undefined);
+  assert.doesNotMatch(script, /Published body/);
+
+  const body = JSON.parse(await read(`_site/${post.contentUrl}`));
+  assert.deepEqual(body, {slug: "published", content: "<h2>Published body</h2>\n"});
+
+  const search = JSON.parse(await read(`_site/${browser.BLOG_SEARCH_INDEX_URL}`));
+  assert.deepEqual(search, [{slug: "published", text: "Published body"}]);
+
+  const contentFiles = await readdir(path.join(outDir, "post-content"));
+  for (const file of contentFiles) {
+    assert.doesNotMatch(await read(`_site/post-content/${file}`), /unfinished/);
+  }
+});
+
 test("copies only declared static inputs including nested assets", async () => {
   const {files} = await buildSite({projectRoot: fixtureRoot, outDir});
   assert(files.includes("index.html"));
@@ -111,7 +134,11 @@ test("copies only declared static inputs including nested assets", async () => {
 
 test("produces the exact deployable artifact and resolves local references", async () => {
   const {files} = await buildSite({projectRoot: fixtureRoot, outDir});
-  assert.deepEqual(files, [
+  const contentFiles = files.filter(file => file.startsWith("post-content/"));
+  assert.equal(contentFiles.length, 2);
+  assert(contentFiles.some(file => /^post-content\/published\.[0-9a-f]{12}\.json$/.test(file)));
+  assert(contentFiles.some(file => /^post-content\/search\.[0-9a-f]{12}\.json$/.test(file)));
+  assert.deepEqual(files.filter(file => !contentFiles.includes(file)), [
     "admin/admin.js",
     "admin/index.html",
     "ads.txt",
@@ -175,5 +202,7 @@ test("sync preview writes only generated root artifacts", async () => {
   assert.match(await read("posts.js"), /published/);
   assert.match(await read("feed.xml"), /Published/);
   assert.match(await read("sitemap.xml"), /published/);
+  const preview = await readdir(path.join(fixtureRoot, "post-content"));
+  assert(preview.some(file => file.startsWith("published.")));
   assert.equal(await read("keep.txt"), "unchanged");
 });
