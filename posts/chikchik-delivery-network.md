@@ -2,7 +2,8 @@
 title: ChikChik Delivery 서버 네트워크 구조도
 description: Proxmox 관리 경로와 게임 클라이언트의 Account Server 접속 경로를 정리합니다.
 date: "2026-12-10"
-category: ChikChik Delivery
+category: "개발 일지"
+subcategory: "ChikChik Delivery"
 tags: [Proxmox, Docker, NAT, Tailscale]
 draft: false
 aiGenerated: true

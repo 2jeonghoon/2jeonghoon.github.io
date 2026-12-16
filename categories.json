@@ -77,7 +77,12 @@
       ]
     },
     {
-      "name": "ChikChik Delivery"
+      "name": "개발 일지",
+      "children": [
+        {
+          "name": "ChikChik Delivery"
+        }
+      ]
     },
     {
       "name": "Home Server"
