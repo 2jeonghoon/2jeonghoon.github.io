@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 690" width="720" height="690" role="img" aria-labelledby="title">
+<title id="title">안랩 1차 면접과 2차 임원 면접의 인원, 시간, 질문 비교</title>
+<rect width="720" height="690" fill="#f4f0e8"/>
+<g font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<text x="40" y="62" font-size="30" fill="#171a18" font-weight="700" text-anchor="start">1차 면접과 2차 면접 비교</text>
+<rect x="40" y="92" width="310" height="560" fill="#fff" stroke="#cbc5ba" stroke-width="2"/>
+<rect x="40" y="92" width="310" height="58" fill="#171a18"/>
+<text x="195" y="130" font-size="25" fill="#fff" font-weight="700" text-anchor="middle">1차 면접</text>
+<g fill="#171a18"><circle cx="143" cy="188" r="11"/><path d="M125 225 V219 A18 17 0 0 1 161 219 V225 Z"/></g>
+<g fill="#171a18"><circle cx="195" cy="188" r="11"/><path d="M177 225 V219 A18 17 0 0 1 213 219 V225 Z"/></g>
+<g fill="#171a18"><circle cx="247" cy="188" r="11"/><path d="M229 225 V219 A18 17 0 0 1 265 219 V225 Z"/></g>
+<text x="195" y="258" font-size="21" fill="#4b4f4b" font-weight="400" text-anchor="middle">면접관 3명</text>
+<g fill="#ee5d3d"><circle cx="169.0" cy="296" r="11"/><path d="M151.0 333 V327 A18 17 0 0 1 187.0 327 V333 Z"/></g>
+<g fill="#ee5d3d"><circle cx="221.0" cy="296" r="11"/><path d="M203.0 333 V327 A18 17 0 0 1 239.0 327 V333 Z"/></g>
+<text x="195" y="366" font-size="21" fill="#4b4f4b" font-weight="400" text-anchor="middle">지원자 2명</text>
+<path d="M64 388 H326" stroke="#cbc5ba" stroke-width="2"/>
+<text x="195" y="430" font-size="28" fill="#171a18" font-weight="700" text-anchor="middle">약 1시간</text>
+<text x="195" y="464" font-size="19" fill="#706e67" font-weight="400" text-anchor="middle">프로젝트 중심</text>
+<path d="M64 486 H326" stroke="#cbc5ba" stroke-width="2"/>
+<text x="64" y="528" font-size="22" fill="#171a18" font-weight="400" text-anchor="start">· 공통 질문</text>
+<text x="64" y="566" font-size="22" fill="#171a18" font-weight="400" text-anchor="start">· 프로젝트 관련 질문</text>
+<rect x="370" y="92" width="310" height="560" fill="#fff" stroke="#cbc5ba" stroke-width="2"/>
+<rect x="370" y="92" width="310" height="58" fill="#171a18"/>
+<text x="525" y="130" font-size="25" fill="#fff" font-weight="700" text-anchor="middle">2차 임원 면접</text>
+<g fill="#171a18"><circle cx="473" cy="188" r="11"/><path d="M455 225 V219 A18 17 0 0 1 491 219 V225 Z"/></g>
+<g fill="#171a18"><circle cx="525" cy="188" r="11"/><path d="M507 225 V219 A18 17 0 0 1 543 219 V225 Z"/></g>
+<g fill="#171a18"><circle cx="577" cy="188" r="11"/><path d="M559 225 V219 A18 17 0 0 1 595 219 V225 Z"/></g>
+<text x="525" y="258" font-size="21" fill="#4b4f4b" font-weight="400" text-anchor="middle">면접관 3명</text>
+<g fill="#ee5d3d"><circle cx="525.0" cy="296" r="11"/><path d="M507.0 333 V327 A18 17 0 0 1 543.0 327 V333 Z"/></g>
+<text x="525" y="366" font-size="21" fill="#4b4f4b" font-weight="400" text-anchor="middle">지원자 1명</text>
+<path d="M394 388 H656" stroke="#cbc5ba" stroke-width="2"/>
+<text x="525" y="430" font-size="28" fill="#171a18" font-weight="700" text-anchor="middle">약 30분</text>
+<text x="525" y="464" font-size="19" fill="#706e67" font-weight="400" text-anchor="middle">면접 전 약 30분 설문·목표 작성</text>
+<path d="M394 486 H656" stroke="#cbc5ba" stroke-width="2"/>
+<text x="394" y="528" font-size="22" fill="#171a18" font-weight="400" text-anchor="start">· 약간의 기술 질문</text>
+<text x="394" y="566" font-size="22" fill="#171a18" font-weight="400" text-anchor="start">· 코딩 테스트에 대한 의견</text>
+<text x="394" y="604" font-size="22" fill="#171a18" font-weight="400" text-anchor="start">· 설문에 적은 항목</text>
+</g>
+</svg>

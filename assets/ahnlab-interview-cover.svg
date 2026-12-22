@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title">
+<title id="title">안랩 Linux SW 개발 신입 면접 후기</title>
+<rect width="1200" height="660" fill="#171a18"/>
+<g font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" text-anchor="middle">
+<text x="600" y="170" font-size="34" fill="#a7d8e8">Linux SW 개발 · 신입</text>
+<text x="600" y="290" font-size="92" font-weight="700" fill="#f4f0e8">안랩 면접 후기</text>
+<path d="M320 440 H880" stroke="#f4f0e8" stroke-width="4"/>
+<circle cx="320" cy="440" r="32" fill="#c8f169"/>
+<text x="320" y="451" font-size="30" font-weight="700" fill="#171a18">1</text>
+<text x="320" y="514" font-size="27" font-weight="700" fill="#f4f0e8">서류</text>
+<text x="320" y="552" font-size="24" fill="#c8f169">합격</text>
+<circle cx="507" cy="440" r="32" fill="#c8f169"/>
+<text x="507" y="451" font-size="30" font-weight="700" fill="#171a18">2</text>
+<text x="507" y="514" font-size="27" font-weight="700" fill="#f4f0e8">코딩 테스트</text>
+<text x="507" y="552" font-size="24" fill="#c8f169">통과</text>
+<circle cx="693" cy="440" r="32" fill="#c8f169"/>
+<text x="693" y="451" font-size="30" font-weight="700" fill="#171a18">3</text>
+<text x="693" y="514" font-size="27" font-weight="700" fill="#f4f0e8">1차 면접</text>
+<text x="693" y="552" font-size="24" fill="#c8f169">합격</text>
+<circle cx="880" cy="440" r="32" fill="#ee5d3d"/>
+<text x="880" y="451" font-size="30" font-weight="700" fill="#fff">4</text>
+<text x="880" y="514" font-size="27" font-weight="700" fill="#f4f0e8">임원 면접</text>
+<text x="880" y="552" font-size="24" fill="#ee5d3d">불합격</text>
+</g>
+</svg>
