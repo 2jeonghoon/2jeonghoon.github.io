@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title">
+<title id="title">프로그래머스 SQL 진료과별 총 예약 횟수 출력하기</title>
+<rect width="1200" height="660" fill="#171a18"/>
+<g font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" text-anchor="middle">
+<text x="600" y="130" font-size="32" fill="#a7d8e8">프로그래머스 SQL · MySQL</text>
+<text x="600" y="235" font-size="76" font-weight="700" fill="#f4f0e8">진료과별 예약 횟수</text>
+<text x="600" y="300" font-size="32" fill="#c8f169">2022년 5월 예약을 진료과별로 세기</text>
+<rect x="245" y="370" width="210" height="150" rx="10" fill="#c8f169"/>
+<text x="350" y="425" font-size="34" font-weight="700" fill="#171a18">CS</text>
+<text x="350" y="488" font-size="44" font-weight="700" fill="#171a18">2건</text>
+<rect x="495" y="370" width="210" height="150" rx="10" fill="#c8f169"/>
+<text x="600" y="425" font-size="34" font-weight="700" fill="#171a18">GS</text>
+<text x="600" y="488" font-size="44" font-weight="700" fill="#171a18">2건</text>
+<rect x="745" y="370" width="210" height="150" rx="10" fill="#c8f169"/>
+<text x="850" y="425" font-size="34" font-weight="700" fill="#171a18">OS</text>
+<text x="850" y="488" font-size="44" font-weight="700" fill="#171a18">3건</text>
+<text x="600" y="590" font-size="28" font-family="DM Mono, Consolas, monospace" fill="#a7d8e8">GROUP BY MCDP_CD ORDER BY COUNT(*)</text>
+</g>
+</svg>

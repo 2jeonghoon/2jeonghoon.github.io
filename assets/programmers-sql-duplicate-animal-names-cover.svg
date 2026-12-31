@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title">
+<title id="title">프로그래머스 SQL 동명 동물 수 찾기</title>
+<rect width="1200" height="660" fill="#171a18"/>
+<g font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" text-anchor="middle">
+<text x="600" y="130" font-size="32" fill="#a7d8e8">프로그래머스 SQL · MySQL</text>
+<text x="600" y="235" font-size="76" font-weight="700" fill="#f4f0e8">동명 동물 수 찾기</text>
+<text x="600" y="300" font-size="32" fill="#c8f169">두 번 이상 쓰인 이름만 남기기</text>
+<rect x="245" y="370" width="210" height="150" rx="10" fill="#c8f169"/>
+<text x="350" y="425" font-size="34" font-weight="700" fill="#171a18">Coco</text>
+<text x="350" y="488" font-size="44" font-weight="700" fill="#171a18">3</text>
+<rect x="495" y="370" width="210" height="150" rx="10" fill="#c8f169"/>
+<text x="600" y="425" font-size="34" font-weight="700" fill="#171a18">Max</text>
+<text x="600" y="488" font-size="44" font-weight="700" fill="#171a18">2</text>
+<rect x="745" y="370" width="210" height="150" rx="10" fill="#f4f0e8" fill-opacity='.35'/>
+<text x="850" y="425" font-size="34" font-weight="700" fill="#f4f0e8">Bella</text>
+<text x="850" y="488" font-size="44" font-weight="700" fill="#f4f0e8">1</text>
+<text x="600" y="590" font-size="28" font-family="DM Mono, Consolas, monospace" fill="#a7d8e8">GROUP BY NAME HAVING COUNT(*) &gt;= 2</text>
+</g>
+</svg>

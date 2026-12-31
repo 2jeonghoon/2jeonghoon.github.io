@@ -103,6 +103,9 @@ a:hover .read-link span, .read-link:hover span { transform: translateX(5px); }
 .article-body code { padding: 2px 5px; background: var(--paper-2); font: .88em "DM Mono", monospace; }
 .article-body pre { overflow-x: auto; margin: 26px 0; padding: 22px; color: #f5f3ed; background: var(--ink); border-left: 5px solid var(--acid); font: 13px/1.7 "DM Mono", monospace; }
 .article-body pre code { padding: 0; background: none; }
+.article-body table { display: block; width: max-content; max-width: 100%; overflow-x: auto; margin: 26px 0; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.article-body th, .article-body td { padding: 10px 16px; border: 1px solid var(--line); text-align: left; word-break: keep-all; }
+.article-body th { background: var(--paper-2); font-weight: 700; white-space: nowrap; }
 .article-body blockquote { margin: 32px 0; padding: 5px 0 5px 24px; border-left: 4px solid var(--signal); font-size: 19px; }
 .article-body img { display: block; max-width: 100%; margin: 32px auto; border: 1px solid var(--line); }
 .article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 70px; padding-top: 24px; border-top: 1px solid var(--line); }
